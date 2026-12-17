@@ -539,10 +539,7 @@ document.getElementById("clearBtn").addEventListener("click", function(){
   document.getElementById("searchInput").value="";
   render();
 });
-document.getElementById("surpriseBtn").addEventListener("click", function(){
-  var pool = MOVIES.filter(function(x){return !x.free && x.year>=2000;}); var m = pool[Math.floor(Math.random()*pool.length)];
-  openMovie(m.id);
-});
+
 overlay.addEventListener("click", function(e){ if(e.target===overlay) closeSheet(); });
 document.addEventListener("keydown", function(e){
   if(e.key==="Escape" && overlay.classList.contains("open")) closeSheet();
@@ -564,5 +561,19 @@ document.getElementById("freeCards").addEventListener("click", function(e){
 document.getElementById("statMovies").textContent = MOVIES.length;
 render();
 </script>
-<div style="text-align:center;padding:28px 16px 40px;opacity:.85"><a href="/dicas.html" style="color:#f3c969;margin:0 10px">Dicas da semana</a><a href="/sobre.html" style="color:#f3c969;margin:0 10px">Sobre e contato</a><a href="/privacidade.html" style="color:#f3c969;margin:0 10px">Política de Privacidade</a><p style="margin-top:14px">PipocaPlay — catálogo legal de filmes. Trailers oficiais e clássicos em domínio público.</p></div><div style="text-align:center;padding:6px 16px 26px"><button id="installBtn" style="display:none;background:#f3c969;color:#241335;border:0;border-radius:999px;padding:14px 26px;font-size:1rem;font-weight:800;cursor:pointer">📲 Instalar aplicativo</button></div><script>let deferred;const ib=document.getElementById('installBtn');const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(ios&&!standalone)ib.style.display='inline-block';addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;ib.style.display='inline-block'});ib.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;ib.style.display='none'}else if(ios){alert('No iPhone: toque em Compartilhar (quadrado com seta ↑) na barra do Safari e depois em Adicionar à Tela de Início.')}};if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');</script></body>
+<div style="text-align:center;padding:28px 16px 40px;opacity:.85"><a href="/dicas.html" style="color:#f3c969;margin:0 10px">Dicas da semana</a><a href="/sobre.html" style="color:#f3c969;margin:0 10px">Sobre e contato</a><a href="/privacidade.html" style="color:#f3c969;margin:0 10px">Política de Privacidade</a><p style="margin-top:14px">PipocaPlay — catálogo legal de filmes. Trailers oficiais e clássicos em domínio público.</p></div><div style="text-align:center;padding:6px 16px 26px"><button id="installBtn" style="display:none;background:#f3c969;color:#241335;border:0;border-radius:999px;padding:14px 26px;font-size:1rem;font-weight:800;cursor:pointer">📲 Instalar aplicativo</button></div><script>let deferred;const ib=document.getElementById('installBtn');const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(ios&&!standalone)ib.style.display='inline-block';addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;ib.style.display='inline-block'});ib.onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;ib.style.display='none'}else if(ios){alert('No iPhone: toque em Compartilhar (quadrado com seta ↑) na barra do Safari e depois em Adicionar à Tela de Início.')}};if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');</script><script>
+var INTERESSE={"Vingadores: Guerras Secretas":98,"Shrek 5":96,"Homem-Aranha: Além do Aranhaverso":95,"Star Wars: Starfighter":94,"Frozen 3":93,"A Lenda de Zelda":92,"Superman: O Homem do Amanhã":91,"Sonic 4":90,"O Senhor dos Anéis: A Caçada a Gollum":89,"Godzilla x Kong: Supernova":87,"Nárnia: O Sobrinho do Mago":86,"Como Treinar o Seu Dragão 2":85};
+document.querySelectorAll('#soonTitle').forEach(function(){});
+var cards=[].slice.call(document.querySelectorAll('section[aria-labelledby="soonTitle"] article'));
+cards.forEach(function(c){var t=c.querySelector('h3').textContent.trim();var v=INTERESSE[t];if(v){var b=document.createElement('span');b.textContent='🔥 Interesse do público: '+v+'/100';b.style.cssText='font-weight:800;font-size:.85rem;background:rgba(0,0,0,.35);border-radius:999px;padding:4px 10px;align-self:flex-start';c.appendChild(b);c.dataset.interesse=v;}});
+var sb=document.getElementById('surpriseBtn');
+if(sb){sb.textContent='🔥 Lançamento mais aguardado';sb.onclick=function(){
+ var pool=cards.filter(function(c){return c.dataset.interesse;});
+ var total=pool.reduce(function(a,c){return a+ +c.dataset.interesse;},0),r=Math.random()*total,pick=pool[0];
+ for(var i=0;i<pool.length;i++){r-= +pool[i].dataset.interesse;if(r<=0){pick=pool[i];break;}}
+ pick.scrollIntoView({behavior:'smooth',block:'center'});
+ pick.style.outline='4px solid #f3c969';pick.style.transform='scale(1.03)';pick.style.transition='all .4s';
+ setTimeout(function(){pick.style.outline='';pick.style.transform='';},3500);
+};}
+</script></body>
 </html>
