@@ -1,0 +1,25 @@
+{
+  "name": "PipocaPlay — Filmes que vêm aí",
+  "short_name": "PipocaPlay",
+  "description": "Estreias de 2027, catálogo legal de filmes, trailers oficiais e clássicos grátis.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#14101d",
+  "theme_color": "#14101d",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
