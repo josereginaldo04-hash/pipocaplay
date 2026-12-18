@@ -5,7 +5,7 @@
 <style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#14101d;color:#f5f0ff}header{padding:44px 20px 26px;text-align:center;background:radial-gradient(800px 400px at 50% -10%,#5b2a86,#14101d)}h1{font-size:clamp(2.4rem,7vw,4rem);margin:0}h1 em{color:#f3c969;font-style:normal}.lead{opacity:.88;max-width:640px;margin:14px auto;line-height:1.6}.btn{background:#f3c969;color:#241335;border:0;border-radius:999px;padding:14px 26px;font-weight:800;font-size:1rem;cursor:pointer;margin:6px}.btn2{background:transparent;color:#f3c969;border:2px solid #f3c969}.wrap{max-width:1180px;margin:auto;padding:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.card{border-radius:20px;padding:22px;min-height:230px;display:flex;flex-direction:column;gap:8px;cursor:pointer;text-align:left;color:#fff;border:0;font:inherit}.card h3{margin:0;font-size:1.35rem}.date{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.92}.badge{font-weight:800;font-size:.85rem;background:rgba(0,0,0,.35);border-radius:999px;padding:4px 10px;align-self:flex-start}.hook{line-height:1.55;margin:0}.more{margin-top:auto;font-weight:800}.search{width:100%;padding:16px 20px;border-radius:999px;border:1px solid #4a3566;background:#201830;color:#fff;font-size:1rem;margin:8px 0 20px}dialog{border:0;border-radius:24px;background:#201830;color:#f5f0ff;max-width:720px;width:calc(100% - 32px);padding:0}dialog::backdrop{background:rgba(0,0,0,.75)}.sheet{padding:28px}.sheet h2{margin:6px 0;font-size:2rem}.facts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.facts span{background:#33224d;border-radius:999px;padding:6px 12px;font-size:.9rem}.syn{line-height:1.7}.cred{line-height:1.7;opacity:.92}.close{float:right;background:none;border:0;color:#fff;font-size:1.4rem;cursor:pointer}footer{text-align:center;padding:34px 16px;opacity:.85}footer a{color:#f3c969;margin:0 10px}.note{opacity:.8;text-align:center}@media(max-width:640px){.grid{grid-template-columns:1fr 1fr;gap:10px}.card{min-height:250px;padding:14px}.card h3{font-size:1.05rem}.hook{font-size:.85rem}.badge{font-size:.72rem}.date{font-size:.68rem}.more{font-size:.85rem}}
 </style></head><body>
 <header><h1>🍿 Pipo<em>ca</em>Play</h1><p class="lead">Só filmes que <b>vão lançar</b> nos cinemas. Data, sinopse, elenco, diretor e trailer de cada estreia de 2027 — pra você ficar curioso pelo que vem aí.</p>
-<button class="btn" id="hotBtn">🔥 Lançamento mais aguardado</button><button class="btn btn2" id="installBtn">📲 Baixar no Android</button><button class="btn btn2" id="iosBtn">🍎 Baixar no iPhone (iOS)</button>
+<button class="btn" id="hotBtn">🔥 Lançamento mais aguardado</button><button class="btn btn2" id="installBtn">📲 Baixar no Android</button><button class="btn btn2" id="iosBtn">🍎 Baixar no iPhone (iOS)</button><button class="btn btn2" id="notifyBtn">Ativar notificações</button><p class="note" id="notifyStatus"></p>
 <p class="note">🚧 Site em construção: novos lançamentos entram toda semana. Datas previstas para o Brasil, podem mudar.</p></header>
 <main class="wrap"><input class="search" id="q" type="search" placeholder="Buscar lançamento, ator, diretor...">
 <nav id="months" style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px"></nav><div id="grid"></div></main>
@@ -57,4 +57,53 @@ b.style.background='#f3c969';b.style.color='#241335';
 var m=b.dataset.m;
 render(m=='Todos'?MOVIES:MOVIES.filter(function(f){return monthOf(f).indexOf(m)==0}));
 document.getElementById('grid').scrollIntoView({behavior:'smooth'});};})();
-</script><script data-goatcounter="https://pipocaplay.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
+</script><script data-goatcounter="https://pipocaplay.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+/* Notificações de filme novo.
+   Push com o app fechado: preencha ONESIGNAL_APP_ID com o App ID da conta
+   gratuita do OneSignal (passo a passo em NOTIFICACOES.md). Vazio = desligado,
+   e vale só o aviso local quando o site aberto detecta filme novo. */
+var ONESIGNAL_APP_ID='';
+(function(){
+var btn=document.getElementById('notifyBtn'),st=document.getElementById('notifyStatus');
+var KEY_ON='pipocaplay-notificacoes',KEY_SEEN='pipocaplay-filmes-vistos';
+function enabled(){return localStorage.getItem(KEY_ON)==='1'}
+function supported(){return 'Notification' in window}
+function refresh(){
+  if(!supported()){btn.textContent='Notificações indisponíveis neste aparelho';btn.disabled=true;st.textContent='No iPhone, instale o PipocaPlay na tela inicial e abra pelo ícone para ativar.';return}
+  if(Notification.permission==='denied'){btn.textContent='Notificações bloqueadas';st.textContent='Você bloqueou os avisos neste navegador. Para liberar, toque no cadeado ao lado do endereço do site.';return}
+  if(enabled()&&Notification.permission==='granted'){btn.textContent='Notificações ativadas (toque para desligar)';st.textContent='Avisamos quando entrar filme novo no PipocaPlay.'}
+  else{btn.textContent='Ativar notificações';st.textContent='Receba aviso quando entrar filme novo. Só informação, nada pra pagar.'}
+}
+function notify(title,body){
+  var opts={body:body,icon:'/icon-192.png',badge:'/icon-192.png',tag:'pipocaplay-filme-novo',data:{url:'/'}};
+  if('serviceWorker' in navigator){navigator.serviceWorker.ready.then(function(r){r.showNotification(title,opts)}).catch(function(){try{new Notification(title,opts)}catch(e){}})}
+  else{try{new Notification(title,opts)}catch(e){}}
+}
+function checkNew(){
+  var titles=MOVIES.map(function(m){return m.title});
+  var seen=null;try{seen=JSON.parse(localStorage.getItem(KEY_SEEN)||'null')}catch(e){}
+  if(seen&&enabled()&&supported()&&Notification.permission==='granted'){
+    var fresh=titles.filter(function(t){return seen.indexOf(t)<0});
+    if(fresh.length===1)notify('Filme novo no PipocaPlay',fresh[0]+' entrou na lista de lançamentos. Toque para ver sinopse e trailer.');
+    else if(fresh.length>1)notify('Filmes novos no PipocaPlay',fresh.length+' lançamentos novos entraram: '+fresh.slice(0,3).join(', ')+(fresh.length>3?' e mais.':'.'));
+  }
+  try{localStorage.setItem(KEY_SEEN,JSON.stringify(titles))}catch(e){}
+}
+btn.onclick=function(){
+  if(!supported())return;
+  if(enabled()&&Notification.permission==='granted'){localStorage.setItem(KEY_ON,'0');refresh();return}
+  Notification.requestPermission().then(function(perm){
+    if(perm==='granted'){localStorage.setItem(KEY_ON,'1');refresh();notify('Notificações ativadas','Quando entrar filme novo no PipocaPlay, avisamos você aqui.')}
+    else refresh();
+  });
+};
+refresh();checkNew();
+if(ONESIGNAL_APP_ID){
+  var sc=document.createElement('script');sc.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';sc.defer=true;document.head.appendChild(sc);
+  window.OneSignalDeferred=window.OneSignalDeferred||[];
+  OneSignalDeferred.push(function(OneSignal){OneSignal.init({appId:ONESIGNAL_APP_ID,serviceWorkerPath:'/OneSignalSDKWorker.js',notifyButton:{enable:false}});});
+}
+})();
+</script>
+</body></html>
