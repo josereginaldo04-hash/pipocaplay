@@ -47,6 +47,30 @@ dialog::backdrop{animation:ppFadeUp .35s ease both}
 .close{transition:transform .25s ease}.close:hover{transform:rotate(90deg) scale(1.3)}
 .search{transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease}
 .search:focus{outline:none;border-color:#f3c969;box-shadow:0 0 0 5px rgba(243,201,105,.35);transform:scale(1.02)}
+
+/* Interação forte ao abrir um filme */
+@keyframes ppBackdrop{from{opacity:0;backdrop-filter:blur(0)}to{opacity:1;backdrop-filter:blur(12px) saturate(1.25)}}
+@keyframes ppSheetIn{0%{opacity:0;transform:translateY(110px) scale(.88)}55%{opacity:1;transform:translateY(-10px) scale(1.025)}100%{opacity:1;transform:none}}
+@keyframes ppSheetOut{to{opacity:0;transform:translateY(90px) scale(.9)}}
+@keyframes ppPosterIn{0%{opacity:0;transform:scale(1.35) rotate(-2deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes ppSeq{from{opacity:0;transform:translateY(34px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes ppTrailerIn{from{opacity:0;transform:translateY(42px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes ppCardToScreen{0%{transform:scale(1)}45%{transform:translate(calc(var(--tx,0px)*.45),calc(var(--ty,0px)*.45)) scale(1.22) rotate(.8deg)}100%{transform:translate(var(--tx,0px),var(--ty,0px)) scale(1.55) rotate(0);opacity:.25}}
+@keyframes ppBackIn{0%{opacity:0;transform:translateX(-46px) scale(.8)}65%{opacity:1;transform:translateX(6px) scale(1.08)}100%{opacity:1;transform:none}}
+dialog{max-height:94dvh;overflow:auto;overscroll-behavior:contain}
+dialog[open]{animation:ppSheetIn .58s cubic-bezier(.18,.9,.24,1.18) both}
+dialog.pp-closing{animation:ppSheetOut .3s ease-in both}
+dialog::backdrop{background:rgba(8,4,18,.72);backdrop-filter:blur(12px) saturate(1.25);-webkit-backdrop-filter:blur(12px) saturate(1.25);animation:ppBackdrop .45s ease both}
+.card.pp-opening{position:relative;z-index:30;pointer-events:none;box-shadow:0 34px 80px rgba(0,0,0,.75);animation:ppCardToScreen .42s cubic-bezier(.2,.85,.3,1) both!important}
+.sheet{position:relative;overflow:hidden}
+.pp-poster{display:block;width:100%;height:min(46dvh,430px);object-fit:cover;object-position:center 22%;border-radius:20px;margin:0 0 20px;box-shadow:0 24px 54px rgba(0,0,0,.55);animation:ppPosterIn .85s cubic-bezier(.18,.9,.24,1.12) both}
+.sheet .pp-seq{animation:ppSeq .62s cubic-bezier(.2,.9,.3,1.12) both;animation-delay:var(--s,0s)}
+.sheet .pp-trailer{animation:ppTrailerIn .75s cubic-bezier(.2,.9,.3,1.1) .58s both;box-shadow:0 22px 48px rgba(0,0,0,.5)}
+.sheet .close.pp-back{float:none;position:sticky;top:0;z-index:5;display:inline-flex;align-items:center;gap:7px;background:rgba(20,16,29,.82);border:2px solid #f3c969;color:#f3c969;border-radius:999px;padding:10px 17px;font-size:1rem;font-weight:900;backdrop-filter:blur(8px);animation:ppBackIn .55s cubic-bezier(.2,.9,.3,1.25) both;transition:transform .2s ease,background .2s ease,color .2s ease}
+.sheet .close.pp-back:hover{transform:translateX(-5px) scale(1.06);background:#f3c969;color:#241335}
+.sheet .close.pp-back:active{transform:scale(.9)}
+@media(max-width:640px){dialog{width:calc(100% - 18px);border-radius:22px}.sheet{padding:18px}.pp-poster{height:38dvh;border-radius:17px}.sheet h2{font-size:1.75rem}}
+@media(prefers-reduced-motion:reduce){dialog::backdrop{backdrop-filter:none;-webkit-backdrop-filter:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
 </style></head><body>
 <header><h1>🍿 Pipo<em>ca</em>Play</h1><p class="lead">Só filmes que <b>vão lançar</b> nos cinemas. Data, sinopse, elenco, diretor e trailer de cada estreia de 2027 — pra você ficar curioso pelo que vem aí.</p>
@@ -81,9 +105,9 @@ var keep=MOVIES.map(function(m,i){var p=m.date.split(' de ');var d=p.length>2?ne
 MOVIES=keep.map(function(x){return x.m});TRAILERS=keep.map(function(x){return TRAILERS[x.i]});IMGS=keep.map(function(x){return IMGS[x.i]});})();
 render(MOVIES);
 document.getElementById('q').addEventListener('input',function(e){var q=e.target.value.toLowerCase();render(MOVIES.filter(function(m){return (m.title+' '+m.cast+' '+m.director+' '+m.genre).toLowerCase().indexOf(q)>-1}))});
-grid.addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(b)open(+b.dataset.i)});
+grid.addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(!b)return;var i=+b.dataset.i;if(matchMedia('(prefers-reduced-motion: reduce)').matches){open(i);return}var r=b.getBoundingClientRect();b.style.setProperty('--tx',(innerWidth/2-(r.left+r.width/2))+'px');b.style.setProperty('--ty',(innerHeight/2-(r.top+r.height/2))+'px');b.classList.remove('pp-zoom');b.classList.add('pp-opening');setTimeout(function(){open(i);setTimeout(function(){b.classList.remove('pp-opening')},80)},400)});
 function open(i){var m=MOVIES[i];var trailer=TRAILERS[i];
-sheet.style.background='linear-gradient(180deg,rgba(20,16,29,.55),#201830 55%),url('+IMGS[i]+') center top/cover no-repeat';sheet.innerHTML='<button class="close" onclick="document.getElementById(\'dlg\').close()">✕</button><span class="date">🎬 Estreia: '+esc(m.date)+'</span><h2>'+esc(m.title)+'</h2><div class="facts"><span>'+esc(m.genre)+'</span><span>🔥 Interesse do público: <b class="pp-count" data-n="'+m.interest+'">0</b>/100</span></div><p class="syn"><b>Sinopse:</b> '+esc(m.synopsis)+'</p><p class="cred"><b>Direção:</b> '+esc(m.director)+'<br><b>Elenco:</b> '+esc(m.cast)+'</p><p class="syn"><b>Por que ficar de olho:</b> '+esc(m.why)+'</p><div style="position:relative;padding-top:56.25%;border-radius:16px;overflow:hidden;margin:16px 0"><iframe src="https://www.youtube-nocookie.com/embed/'+trailer+'?rel=0" title="Trailer de '+esc(m.title)+'" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" loading="lazy"></iframe></div><p class="note">Trailer tocando aqui dentro do PipocaPlay. Data prevista para o Brasil, pode mudar.</p>';
+sheet.style.background='linear-gradient(180deg,rgba(20,16,29,.55),#201830 55%),url('+IMGS[i]+') center top/cover no-repeat';sheet.innerHTML='<button class="close pp-back" onclick="fecharFilme()" aria-label="Voltar para os filmes">← Voltar</button><img class="pp-poster" src="'+IMGS[i]+'" alt="Pôster de '+esc(m.title)+'"><span class="date pp-seq" style="--s:.12s;display:block">🎬 Estreia: '+esc(m.date)+'</span><h2 class="pp-seq" style="--s:.2s">'+esc(m.title)+'</h2><div class="facts pp-seq" style="--s:.3s"><span>'+esc(m.genre)+'</span><span>🔥 Interesse do público: <b class="pp-count" data-n="'+m.interest+'">0</b>/100</span></div><p class="syn pp-seq" style="--s:.4s"><b>Sinopse:</b> '+esc(m.synopsis)+'</p><p class="cred pp-seq" style="--s:.5s"><b>Direção:</b> '+esc(m.director)+'<br><b>Elenco:</b> '+esc(m.cast)+'</p><p class="syn pp-seq" style="--s:.58s"><b>Por que ficar de olho:</b> '+esc(m.why)+'</p><div class="pp-trailer" style="position:relative;padding-top:56.25%;border-radius:16px;overflow:hidden;margin:16px 0"><iframe src="https://www.youtube-nocookie.com/embed/'+trailer+'?rel=0" title="Trailer de '+esc(m.title)+'" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" loading="lazy"></iframe></div><p class="note pp-seq" style="--s:.72s">Trailer tocando aqui dentro do PipocaPlay. Data prevista para o Brasil, pode mudar.</p>';
 dlg.showModal()}
 document.getElementById('hotBtn').onclick=function(){var pool=MOVIES.filter(function(m){return m.interest>=85});var total=pool.reduce(function(a,m){return a+m.interest},0),r=Math.random()*total,pick=pool[0];for(var i=0;i<pool.length;i++){r-=pool[i].interest;if(r<=0){pick=pool[i];break}}open(MOVIES.indexOf(pick))};
 var deferred,ib=document.getElementById('installBtn'),ios=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
@@ -178,6 +202,8 @@ document.addEventListener('pointerdown',function(e){if(reduced)return;var b=e.ta
  if(b.classList.contains('card')){b.classList.remove('pp-zoom');void b.offsetWidth;b.classList.add('pp-zoom')}
  var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),sp=document.createElement('span');sp.className='pp-ripple';sp.style.width=sp.style.height=d+'px';sp.style.left=(e.clientX-r.left-d/2)+'px';sp.style.top=(e.clientY-r.top-d/2)+'px';b.appendChild(sp);setTimeout(function(){sp.remove()},650)});
 var dlg=document.getElementById('dlg');
+window.fecharFilme=function(){if(reduced||!dlg.open){dlg.close();return}dlg.classList.add('pp-closing');setTimeout(function(){dlg.close();dlg.classList.remove('pp-closing')},290)};
+dlg.addEventListener('click',function(e){if(e.target===dlg)window.fecharFilme()});
 new MutationObserver(function(){var el=dlg.querySelector('.pp-count');if(!el)return;var n=+el.dataset.n;if(reduced){el.textContent=n;return}var t0=null;function passo(t){if(!t0)t0=t;var p=Math.min((t-t0)/900,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(passo)}requestAnimationFrame(passo)}).observe(document.getElementById('sheet'),{childList:true});
 })();
 </script>
