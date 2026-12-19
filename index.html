@@ -2,38 +2,55 @@
 <title>PipocaPlay — Filmes que vão lançar</title><meta name="description" content="Todos os grandes filmes que vão lançar nos cinemas em 2027: data, sinopse, elenco, diretor e trailer.">
 <meta name="google-adsense-account" content="ca-pub-6986344675935347"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6986344675935347" crossorigin="anonymous"></script>
 <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PipocaPlay"><meta name="theme-color" content="#14101d">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#14101d;color:#f5f0ff}header{padding:44px 20px 26px;text-align:center;background:radial-gradient(800px 400px at 50% -10%,#5b2a86,#14101d)}h1{font-size:clamp(2.4rem,7vw,4rem);margin:0}h1 em{color:#f3c969;font-style:normal}.lead{opacity:.88;max-width:640px;margin:14px auto;line-height:1.6}.btn{background:#f3c969;color:#241335;border:0;border-radius:999px;padding:14px 26px;font-weight:800;font-size:1rem;cursor:pointer;margin:6px}.btn2{background:transparent;color:#f3c969;border:2px solid #f3c969}.wrap{max-width:1180px;margin:auto;padding:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.card{border-radius:20px;padding:22px;min-height:230px;display:flex;flex-direction:column;gap:8px;cursor:pointer;text-align:left;color:#fff;border:0;font:inherit}.card h3{margin:0;font-size:1.35rem}.date{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.92}.badge{font-weight:800;font-size:.85rem;background:rgba(0,0,0,.35);border-radius:999px;padding:4px 10px;align-self:flex-start}.hook{line-height:1.55;margin:0}.more{margin-top:auto;font-weight:800}.search{width:100%;padding:16px 20px;border-radius:999px;border:1px solid #4a3566;background:#201830;color:#fff;font-size:1rem;margin:8px 0 20px}dialog{border:0;border-radius:24px;background:#201830;color:#f5f0ff;max-width:720px;width:calc(100% - 32px);padding:0}dialog::backdrop{background:rgba(0,0,0,.75)}.sheet{padding:28px}.sheet h2{margin:6px 0;font-size:2rem}.facts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.facts span{background:#33224d;border-radius:999px;padding:6px 12px;font-size:.9rem}.syn{line-height:1.7}.cred{line-height:1.7;opacity:.92}.close{float:right;background:none;border:0;color:#fff;font-size:1.4rem;cursor:pointer}footer{text-align:center;padding:34px 16px;opacity:.85}footer a{color:#f3c969;margin:0 10px}.note{opacity:.8;text-align:center}.notify-mini{font-size:.82rem;opacity:.85;text-align:center;margin:10px 0 2px}.notify-mini[hidden]{display:none}.notify-mini button{background:none;border:0;padding:0;color:#f3c969;font:inherit;font-weight:800;text-decoration:underline;cursor:pointer}@media(max-width:640px){.grid{grid-template-columns:1fr 1fr;gap:10px}.card{min-height:250px;padding:14px}.card h3{font-size:1.05rem}.hook{font-size:.85rem}.badge{font-size:.72rem}.date{font-size:.68rem}.more{font-size:.85rem}}
 
-/* animações PipocaPlay */
-@keyframes ppFadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-@keyframes ppPop{0%{opacity:0;transform:scale(.92)}60%{transform:scale(1.03)}100%{opacity:1;transform:scale(1)}}
-@keyframes ppDialog{from{opacity:0;transform:translateY(36px) scale(.96)}to{opacity:1;transform:none}}
+/* Bootstrap 5 + animações PipocaPlay (bem visíveis) */
+body{background:#14101d!important;color:#f5f0ff}
+h1,h2,h3{color:#f5f0ff}
+.card{background-color:#33224d;min-width:0}
+.badge{color:#fff}
+@keyframes ppFadeUp{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes ppTitle{0%{opacity:0;transform:scale(.6) rotate(-4deg)}55%{opacity:1;transform:scale(1.12) rotate(2deg)}75%{transform:scale(.97)}100%{opacity:1;transform:scale(1)}}
+@keyframes ppPop{0%{opacity:0;transform:scale(.7)}60%{transform:scale(1.15)}100%{opacity:1;transform:scale(1)}}
+@keyframes ppDialog{from{opacity:0;transform:translateY(90px) scale(.92)}to{opacity:1;transform:none}}
 @keyframes ppRipple{to{transform:scale(4);opacity:0}}
-header h1{animation:ppPop .7s cubic-bezier(.2,.9,.3,1.2) both}
-header .lead,header .btn,header .note{animation:ppFadeUp .6s ease both}
-header .lead{animation-delay:.08s}header .btn{animation-delay:.16s}header .note{animation-delay:.24s}
-.btn{transition:transform .15s ease,box-shadow .2s ease;position:relative;overflow:hidden}
-.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(243,201,105,.35)}
-.btn:active{transform:scale(.95)}
-#grid h2{animation:ppFadeUp .5s ease both}
-.card{opacity:0;transform:translateY(26px) scale(.97);transition:opacity .5s ease,transform .35s cubic-bezier(.2,.9,.3,1.15),box-shadow .3s ease;position:relative;overflow:hidden;will-change:transform}
+@keyframes ppPulse{0%{box-shadow:0 0 0 0 rgba(243,201,105,.75)}70%{box-shadow:0 0 0 22px rgba(243,201,105,0)}100%{box-shadow:0 0 0 0 rgba(243,201,105,0)}}
+@keyframes ppGridIn{from{opacity:0;transform:translateY(44px)}to{opacity:1;transform:none}}
+@keyframes ppZoom{0%{transform:scale(1)}45%{transform:scale(1.09) rotate(1deg)}100%{transform:scale(.96)}}
+header h1{animation:ppTitle .9s cubic-bezier(.2,.9,.3,1.25) both}
+header .lead,header .btn,header .note{animation:ppFadeUp .75s ease both}
+header .lead{animation-delay:.15s}header .btn{animation-delay:.3s}header .note{animation-delay:.45s}
+#hotBtn{animation:ppFadeUp .75s ease .3s both,ppPulse 1.8s ease-out 1.2s infinite}
+.btn{transition:transform .18s ease,box-shadow .25s ease,background .25s ease,color .25s ease;position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-4px) scale(1.05);box-shadow:0 14px 30px rgba(243,201,105,.45)}
+.btn:active{transform:scale(.9)}
+.pp-month{transition:transform .25s cubic-bezier(.2,.9,.3,1.4),background .25s ease,color .25s ease}
+.pp-month:hover{transform:translateY(-4px) scale(1.1)}
+.pp-month:active{transform:scale(.88)}
+#grid.pp-grid-in{animation:ppGridIn .65s cubic-bezier(.2,.9,.3,1.1) both}
+#grid h2{animation:ppFadeUp .6s ease both}
+.card{opacity:0;transform:translateY(72px) rotate(-2.5deg) scale(.9);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.9,.3,1.2),box-shadow .3s ease;transition-delay:var(--d,0ms);position:relative;overflow:hidden;will-change:transform}
 .card.in{opacity:1;transform:none}
-@media(hover:hover){.card:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 18px 36px rgba(0,0,0,.5)}}
-.card:active{transform:scale(.96)}
-.card .more{transition:transform .25s ease}
-.card:hover .more,.card:active .more{transform:translateX(5px)}
-.pp-ripple{position:absolute;border-radius:50%;background:rgba(243,201,105,.55);pointer-events:none;animation:ppRipple .55s ease-out forwards}
-dialog[open]{animation:ppDialog .35s cubic-bezier(.2,.9,.3,1.1) both}
-dialog::backdrop{animation:ppFadeUp .3s ease both}
-.sheet .facts span{animation:ppPop .45s ease both}
-.sheet .facts span:nth-child(2){animation-delay:.08s}
-.close{transition:transform .2s ease}.close:hover{transform:rotate(90deg) scale(1.15)}
-.search{transition:border-color .2s ease,box-shadow .2s ease}
-.search:focus{outline:none;border-color:#f3c969;box-shadow:0 0 0 3px rgba(243,201,105,.3)}
+@media(hover:hover){.card.in:hover{transform:translateY(-12px) scale(1.05) rotate(.6deg);box-shadow:0 26px 48px rgba(0,0,0,.6);transition-delay:0ms}}
+.card:active{transform:scale(.92)!important;transition-delay:0ms}
+.card.pp-zoom{animation:ppZoom .38s ease both}
+.card .more{transition:transform .25s ease;font-size:1rem}
+.card:hover .more,.card:active .more{transform:translateX(9px) scale(1.06)}
+.pp-ripple{position:absolute;border-radius:50%;background:rgba(243,201,105,.65);pointer-events:none;animation:ppRipple .6s ease-out forwards}
+dialog[open]{animation:ppDialog .5s cubic-bezier(.2,.9,.3,1.15) both}
+dialog::backdrop{animation:ppFadeUp .35s ease both}
+.sheet h2{animation:ppFadeUp .55s ease .08s both}
+.sheet .facts span{animation:ppPop .55s cubic-bezier(.2,.9,.3,1.3) both}
+.sheet .facts span:nth-child(2){animation-delay:.12s}
+.sheet .facts span:nth-child(3){animation-delay:.24s}
+.close{transition:transform .25s ease}.close:hover{transform:rotate(90deg) scale(1.3)}
+.search{transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease}
+.search:focus{outline:none;border-color:#f3c969;box-shadow:0 0 0 5px rgba(243,201,105,.35);transform:scale(1.02)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
 </style></head><body>
 <header><h1>🍿 Pipo<em>ca</em>Play</h1><p class="lead">Só filmes que <b>vão lançar</b> nos cinemas. Data, sinopse, elenco, diretor e trailer de cada estreia de 2027 — pra você ficar curioso pelo que vem aí.</p>
-<button class="btn" id="hotBtn">🔥 Lançamento mais aguardado</button><button class="btn btn2" id="installBtn">📲 Baixar no Android</button><button class="btn btn2" id="iosBtn">🍎 Baixar no iPhone (iOS)</button><p class="notify-mini" id="notifyWrap" hidden><span id="notifyText">Quer receber as notificações? Baixe o aplicativo pelo Android ou pelo iOS</span> <button id="notifyBtn" type="button">Permitir</button></p>
+<button class="btn btn-warning rounded-pill shadow" id="hotBtn" data-bs-toggle="tooltip" data-bs-title="Um filme bem aguardado, escolhido na hora">🔥 Lançamento mais aguardado</button><button class="btn btn2 btn-outline-warning rounded-pill" id="installBtn">📲 Baixar no Android</button><button class="btn btn2 btn-outline-warning rounded-pill" id="iosBtn">🍎 Baixar no iPhone (iOS)</button><p class="notify-mini" id="notifyWrap" hidden><span id="notifyText">Quer receber as notificações? Baixe o aplicativo pelo Android ou pelo iOS</span> <button id="notifyBtn" type="button">Permitir</button></p>
 <p class="note">🚧 Site em construção: novos lançamentos entram toda semana. Datas previstas para o Brasil, podem mudar.</p></header>
 <main class="wrap"><input class="search" id="q" type="search" placeholder="Buscar lançamento, ator, diretor...">
 <nav id="months" style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px"></nav><div id="grid"></div></main>
@@ -52,7 +69,7 @@ function monthOf(m){var p=m.date.split(' de ');return p.length>2?p[1].charAt(0).
 function render(list){var html='',cur='';
 list.forEach(function(m){var i=MOVIES.indexOf(m),mo=monthOf(m);
 if(mo!==cur){if(cur)html+='</div>';html+='<h2 style="font-size:1.7rem;margin:56px 0 18px;padding-top:28px;border-top:1px solid #4a3566">📅 '+esc(mo)+'</h2><div class="grid">';cur=mo}
-html+='<button class="card" data-i="'+i+'" style="background:linear-gradient(180deg,rgba(10,6,20,.15),rgba(10,6,20,.88)),url('+IMGS[i]+') center/cover"><span class="date">🎬 '+esc(m.date)+'</span><h3>'+esc(m.title)+'</h3><span>'+esc(m.genre)+'</span><p class="hook">'+esc(m.hook)+'</p><span class="badge">🔥 '+m.interest+'/100</span><span class="badge">⏳ '+countdown(m)+'</span><span class="more">Ver sinopse e trailer →</span></button>'});
+html+='<button class="card shadow-lg" data-i="'+i+'" style="background:linear-gradient(180deg,rgba(10,6,20,.15),rgba(10,6,20,.88)),url('+IMGS[i]+') center/cover"><span class="date">🎬 '+esc(m.date)+'</span><h3>'+esc(m.title)+'</h3><span>'+esc(m.genre)+'</span><p class="hook">'+esc(m.hook)+'</p><span class="badge rounded-pill">🔥 '+m.interest+'/100</span><span class="badge rounded-pill">⏳ '+countdown(m)+'</span><span class="more">Ver sinopse e trailer →</span></button>'});
 if(cur)html+='</div>';grid.innerHTML=html||'<p>Nenhum lançamento encontrado.</p>'}
 (function(){var meses0={janeiro:0,fevereiro:1,'março':2,abril:3,maio:4,junho:5,julho:6,agosto:7,setembro:8,outubro:9,novembro:10,dezembro:11};
 function dOf(m){var p=m.date.split(' de ');return p.length>2?new Date(+p[2],meses0[p[1]],+p[0]):new Date(+p[1],meses0[p[0]],28)}
@@ -78,7 +95,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');
 </script><script>
 (function(){var names=['Todos','Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 var nav=document.getElementById('months');
-nav.innerHTML=names.map(function(n,i){return '<button data-m="'+n+'" style="border-radius:999px;padding:10px 18px;font-weight:800;cursor:pointer;border:2px solid #f3c969;background:'+(i==0?'#f3c969':'transparent')+';color:'+(i==0?'#241335':'#f3c969')+'">'+n+'</button>'}).join('');
+nav.innerHTML=names.map(function(n,i){return '<button class="btn btn-outline-warning rounded-pill pp-month" data-m="'+n+'" style="border-radius:999px;padding:10px 18px;font-weight:800;cursor:pointer;border:2px solid #f3c969;background:'+(i==0?'#f3c969':'transparent')+';color:'+(i==0?'#241335':'#f3c969')+'">'+n+'</button>'}).join('');
 nav.onclick=function(e){var b=e.target.closest('[data-m]');if(!b)return;
 nav.querySelectorAll('button').forEach(function(x){x.style.background='transparent';x.style.color='#f3c969'});
 b.style.background='#f3c969';b.style.color='#241335';
@@ -146,16 +163,22 @@ if(ONESIGNAL_APP_ID){
 })();
 </script>
 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
 (function(){
 var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var io=('IntersectionObserver' in window&&!reduced)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08,rootMargin:'0px 0px -4% 0px'}):null;
-function animarCards(){document.querySelectorAll('.card:not(.in)').forEach(function(c,i){c.style.transitionDelay=Math.min(i%8,7)*45+'ms';if(io)io.observe(c);else c.classList.add('in')})}
-new MutationObserver(animarCards).observe(document.getElementById('grid'),{childList:true});
+if(window.bootstrap){document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function(el){new bootstrap.Tooltip(el)})}
+var grid=document.getElementById('grid');
+var io=('IntersectionObserver' in window&&!reduced)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0,rootMargin:'0px 0px 12% 0px'}):null;
+function animarCards(){document.querySelectorAll('.card:not(.in)').forEach(function(c,i){c.style.setProperty('--d',(Math.min(i%10,9)*110)+'ms');if(io)io.observe(c);else c.classList.add('in')});
+ setTimeout(function(){document.querySelectorAll('.card:not(.in)').forEach(function(c){var r=c.getBoundingClientRect();if(r.top<innerHeight+80)c.classList.add('in')})},1600)}
+new MutationObserver(function(){grid.classList.remove('pp-grid-in');void grid.offsetWidth;if(!reduced)grid.classList.add('pp-grid-in');animarCards()}).observe(grid,{childList:true});
 animarCards();
-document.addEventListener('pointerdown',function(e){if(reduced)return;var b=e.target.closest('.card,.btn');if(!b)return;var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),sp=document.createElement('span');sp.className='pp-ripple';sp.style.width=sp.style.height=d+'px';sp.style.left=(e.clientX-r.left-d/2)+'px';sp.style.top=(e.clientY-r.top-d/2)+'px';b.appendChild(sp);setTimeout(function(){sp.remove()},600)});
+document.addEventListener('pointerdown',function(e){if(reduced)return;var b=e.target.closest('.card,.btn');if(!b)return;
+ if(b.classList.contains('card')){b.classList.remove('pp-zoom');void b.offsetWidth;b.classList.add('pp-zoom')}
+ var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),sp=document.createElement('span');sp.className='pp-ripple';sp.style.width=sp.style.height=d+'px';sp.style.left=(e.clientX-r.left-d/2)+'px';sp.style.top=(e.clientY-r.top-d/2)+'px';b.appendChild(sp);setTimeout(function(){sp.remove()},650)});
 var dlg=document.getElementById('dlg');
-new MutationObserver(function(){var el=dlg.querySelector('.pp-count');if(!el)return;var n=+el.dataset.n;if(reduced){el.textContent=n;return}var t0=null;function passo(t){if(!t0)t0=t;var p=Math.min((t-t0)/700,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(passo)}requestAnimationFrame(passo)}).observe(document.getElementById('sheet'),{childList:true});
+new MutationObserver(function(){var el=dlg.querySelector('.pp-count');if(!el)return;var n=+el.dataset.n;if(reduced){el.textContent=n;return}var t0=null;function passo(t){if(!t0)t0=t;var p=Math.min((t-t0)/900,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(passo)}requestAnimationFrame(passo)}).observe(document.getElementById('sheet'),{childList:true});
 })();
 </script>
 </body></html>
