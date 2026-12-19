@@ -3,6 +3,34 @@
 <meta name="google-adsense-account" content="ca-pub-6986344675935347"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6986344675935347" crossorigin="anonymous"></script>
 <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PipocaPlay"><meta name="theme-color" content="#14101d">
 <style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#14101d;color:#f5f0ff}header{padding:44px 20px 26px;text-align:center;background:radial-gradient(800px 400px at 50% -10%,#5b2a86,#14101d)}h1{font-size:clamp(2.4rem,7vw,4rem);margin:0}h1 em{color:#f3c969;font-style:normal}.lead{opacity:.88;max-width:640px;margin:14px auto;line-height:1.6}.btn{background:#f3c969;color:#241335;border:0;border-radius:999px;padding:14px 26px;font-weight:800;font-size:1rem;cursor:pointer;margin:6px}.btn2{background:transparent;color:#f3c969;border:2px solid #f3c969}.wrap{max-width:1180px;margin:auto;padding:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.card{border-radius:20px;padding:22px;min-height:230px;display:flex;flex-direction:column;gap:8px;cursor:pointer;text-align:left;color:#fff;border:0;font:inherit}.card h3{margin:0;font-size:1.35rem}.date{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.92}.badge{font-weight:800;font-size:.85rem;background:rgba(0,0,0,.35);border-radius:999px;padding:4px 10px;align-self:flex-start}.hook{line-height:1.55;margin:0}.more{margin-top:auto;font-weight:800}.search{width:100%;padding:16px 20px;border-radius:999px;border:1px solid #4a3566;background:#201830;color:#fff;font-size:1rem;margin:8px 0 20px}dialog{border:0;border-radius:24px;background:#201830;color:#f5f0ff;max-width:720px;width:calc(100% - 32px);padding:0}dialog::backdrop{background:rgba(0,0,0,.75)}.sheet{padding:28px}.sheet h2{margin:6px 0;font-size:2rem}.facts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.facts span{background:#33224d;border-radius:999px;padding:6px 12px;font-size:.9rem}.syn{line-height:1.7}.cred{line-height:1.7;opacity:.92}.close{float:right;background:none;border:0;color:#fff;font-size:1.4rem;cursor:pointer}footer{text-align:center;padding:34px 16px;opacity:.85}footer a{color:#f3c969;margin:0 10px}.note{opacity:.8;text-align:center}.notify-mini{font-size:.82rem;opacity:.85;text-align:center;margin:10px 0 2px}.notify-mini[hidden]{display:none}.notify-mini button{background:none;border:0;padding:0;color:#f3c969;font:inherit;font-weight:800;text-decoration:underline;cursor:pointer}@media(max-width:640px){.grid{grid-template-columns:1fr 1fr;gap:10px}.card{min-height:250px;padding:14px}.card h3{font-size:1.05rem}.hook{font-size:.85rem}.badge{font-size:.72rem}.date{font-size:.68rem}.more{font-size:.85rem}}
+
+/* animações PipocaPlay */
+@keyframes ppFadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes ppPop{0%{opacity:0;transform:scale(.92)}60%{transform:scale(1.03)}100%{opacity:1;transform:scale(1)}}
+@keyframes ppDialog{from{opacity:0;transform:translateY(36px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes ppRipple{to{transform:scale(4);opacity:0}}
+header h1{animation:ppPop .7s cubic-bezier(.2,.9,.3,1.2) both}
+header .lead,header .btn,header .note{animation:ppFadeUp .6s ease both}
+header .lead{animation-delay:.08s}header .btn{animation-delay:.16s}header .note{animation-delay:.24s}
+.btn{transition:transform .15s ease,box-shadow .2s ease;position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(243,201,105,.35)}
+.btn:active{transform:scale(.95)}
+#grid h2{animation:ppFadeUp .5s ease both}
+.card{opacity:0;transform:translateY(26px) scale(.97);transition:opacity .5s ease,transform .35s cubic-bezier(.2,.9,.3,1.15),box-shadow .3s ease;position:relative;overflow:hidden;will-change:transform}
+.card.in{opacity:1;transform:none}
+@media(hover:hover){.card:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 18px 36px rgba(0,0,0,.5)}}
+.card:active{transform:scale(.96)}
+.card .more{transition:transform .25s ease}
+.card:hover .more,.card:active .more{transform:translateX(5px)}
+.pp-ripple{position:absolute;border-radius:50%;background:rgba(243,201,105,.55);pointer-events:none;animation:ppRipple .55s ease-out forwards}
+dialog[open]{animation:ppDialog .35s cubic-bezier(.2,.9,.3,1.1) both}
+dialog::backdrop{animation:ppFadeUp .3s ease both}
+.sheet .facts span{animation:ppPop .45s ease both}
+.sheet .facts span:nth-child(2){animation-delay:.08s}
+.close{transition:transform .2s ease}.close:hover{transform:rotate(90deg) scale(1.15)}
+.search{transition:border-color .2s ease,box-shadow .2s ease}
+.search:focus{outline:none;border-color:#f3c969;box-shadow:0 0 0 3px rgba(243,201,105,.3)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
 </style></head><body>
 <header><h1>🍿 Pipo<em>ca</em>Play</h1><p class="lead">Só filmes que <b>vão lançar</b> nos cinemas. Data, sinopse, elenco, diretor e trailer de cada estreia de 2027 — pra você ficar curioso pelo que vem aí.</p>
 <button class="btn" id="hotBtn">🔥 Lançamento mais aguardado</button><button class="btn btn2" id="installBtn">📲 Baixar no Android</button><button class="btn btn2" id="iosBtn">🍎 Baixar no iPhone (iOS)</button><p class="notify-mini" id="notifyWrap" hidden><span id="notifyText">Quer receber as notificações? Baixe o aplicativo pelo Android ou pelo iOS</span> <button id="notifyBtn" type="button">Permitir</button></p>
@@ -38,7 +66,7 @@ render(MOVIES);
 document.getElementById('q').addEventListener('input',function(e){var q=e.target.value.toLowerCase();render(MOVIES.filter(function(m){return (m.title+' '+m.cast+' '+m.director+' '+m.genre).toLowerCase().indexOf(q)>-1}))});
 grid.addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(b)open(+b.dataset.i)});
 function open(i){var m=MOVIES[i];var trailer=TRAILERS[i];
-sheet.style.background='linear-gradient(180deg,rgba(20,16,29,.55),#201830 55%),url('+IMGS[i]+') center top/cover no-repeat';sheet.innerHTML='<button class="close" onclick="document.getElementById(\'dlg\').close()">✕</button><span class="date">🎬 Estreia: '+esc(m.date)+'</span><h2>'+esc(m.title)+'</h2><div class="facts"><span>'+esc(m.genre)+'</span><span>🔥 Interesse do público: '+m.interest+'/100</span></div><p class="syn"><b>Sinopse:</b> '+esc(m.synopsis)+'</p><p class="cred"><b>Direção:</b> '+esc(m.director)+'<br><b>Elenco:</b> '+esc(m.cast)+'</p><p class="syn"><b>Por que ficar de olho:</b> '+esc(m.why)+'</p><div style="position:relative;padding-top:56.25%;border-radius:16px;overflow:hidden;margin:16px 0"><iframe src="https://www.youtube-nocookie.com/embed/'+trailer+'?rel=0" title="Trailer de '+esc(m.title)+'" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" loading="lazy"></iframe></div><p class="note">Trailer tocando aqui dentro do PipocaPlay. Data prevista para o Brasil, pode mudar.</p>';
+sheet.style.background='linear-gradient(180deg,rgba(20,16,29,.55),#201830 55%),url('+IMGS[i]+') center top/cover no-repeat';sheet.innerHTML='<button class="close" onclick="document.getElementById(\'dlg\').close()">✕</button><span class="date">🎬 Estreia: '+esc(m.date)+'</span><h2>'+esc(m.title)+'</h2><div class="facts"><span>'+esc(m.genre)+'</span><span>🔥 Interesse do público: <b class="pp-count" data-n="'+m.interest+'">0</b>/100</span></div><p class="syn"><b>Sinopse:</b> '+esc(m.synopsis)+'</p><p class="cred"><b>Direção:</b> '+esc(m.director)+'<br><b>Elenco:</b> '+esc(m.cast)+'</p><p class="syn"><b>Por que ficar de olho:</b> '+esc(m.why)+'</p><div style="position:relative;padding-top:56.25%;border-radius:16px;overflow:hidden;margin:16px 0"><iframe src="https://www.youtube-nocookie.com/embed/'+trailer+'?rel=0" title="Trailer de '+esc(m.title)+'" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" loading="lazy"></iframe></div><p class="note">Trailer tocando aqui dentro do PipocaPlay. Data prevista para o Brasil, pode mudar.</p>';
 dlg.showModal()}
 document.getElementById('hotBtn').onclick=function(){var pool=MOVIES.filter(function(m){return m.interest>=85});var total=pool.reduce(function(a,m){return a+m.interest},0),r=Math.random()*total,pick=pool[0];for(var i=0;i<pool.length;i++){r-=pool[i].interest;if(r<=0){pick=pool[i];break}}open(MOVIES.indexOf(pick))};
 var deferred,ib=document.getElementById('installBtn'),ios=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
@@ -115,6 +143,19 @@ if(ONESIGNAL_APP_ID){
   window.OneSignalDeferred=window.OneSignalDeferred||[];
   OneSignalDeferred.push(function(OneSignal){OneSignal.init({appId:ONESIGNAL_APP_ID,serviceWorkerPath:'/OneSignalSDKWorker.js',notifyButton:{enable:false}});});
 }
+})();
+</script>
+
+<script>
+(function(){
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var io=('IntersectionObserver' in window&&!reduced)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08,rootMargin:'0px 0px -4% 0px'}):null;
+function animarCards(){document.querySelectorAll('.card:not(.in)').forEach(function(c,i){c.style.transitionDelay=Math.min(i%8,7)*45+'ms';if(io)io.observe(c);else c.classList.add('in')})}
+new MutationObserver(animarCards).observe(document.getElementById('grid'),{childList:true});
+animarCards();
+document.addEventListener('pointerdown',function(e){if(reduced)return;var b=e.target.closest('.card,.btn');if(!b)return;var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),sp=document.createElement('span');sp.className='pp-ripple';sp.style.width=sp.style.height=d+'px';sp.style.left=(e.clientX-r.left-d/2)+'px';sp.style.top=(e.clientY-r.top-d/2)+'px';b.appendChild(sp);setTimeout(function(){sp.remove()},600)});
+var dlg=document.getElementById('dlg');
+new MutationObserver(function(){var el=dlg.querySelector('.pp-count');if(!el)return;var n=+el.dataset.n;if(reduced){el.textContent=n;return}var t0=null;function passo(t){if(!t0)t0=t;var p=Math.min((t-t0)/700,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(passo)}requestAnimationFrame(passo)}).observe(document.getElementById('sheet'),{childList:true});
 })();
 </script>
 </body></html>
